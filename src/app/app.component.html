@@ -1,0 +1,58 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white text-center">
+          <h3 class="card-title mb-0">{{ title }}</h3>
+        </div>
+        <div class="card-body">
+
+          <div class="input-group mb-4">
+            <input
+              type="text"
+              class="form-control form-control-lg"
+              placeholder="أدخل مهمة جديدة..."
+              [(ngModel)]="newTodoTitle"
+              (keyup.enter)="addTodo()"
+              [disabled]="isLoading">
+            <button
+              class="btn btn-primary btn-lg"
+              (click)="addTodo()"
+              [disabled]="!canAddTodo()">
+              {{ isLoading ? 'جاري الإضافة...' : 'إضافة' }}
+            </button>
+          </div>
+
+          <div *ngIf="isLoading" class="text-center mb-3">
+            <div class="spinner-border text-primary" role="status">
+              <span class="visually-hidden">جاري التحميل...</span>
+            </div>
+          </div>
+
+          <div class="list-group" *ngIf="!isLoading">
+            <div
+              *ngFor="let todo of todos"
+              class="list-group-item d-flex justify-content-between align-items-center">
+              <div>
+                <span [class.text-muted]="todo.completed"
+                      [class.text-decoration-line-through]="todo.completed">
+                  {{ todo.title }}
+                </span>
+              </div>
+              <div>
+                <small class="text-muted me-3">
+                  {{ todo.createdAt | date:'short' }}
+                </small>
+              </div>
+            </div>
+          </div>
+
+          <div *ngIf="todos.length === 0 && !isLoading" class="text-center text-muted mt-4">
+            <p>لا توجد مهام حالياً. ابدأ بإضافة مهمة جديدة!</p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
